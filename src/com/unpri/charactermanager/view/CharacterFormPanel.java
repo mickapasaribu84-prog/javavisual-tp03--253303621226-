@@ -127,7 +127,7 @@ public class CharacterFormPanel extends JPanel {
         if (!name.matches("[A-Za-z ]+"))    return "Nama hanya huruf dan spasi";     // format
         if (manager.isNameTaken(name))      return "Nama sudah dipakai";             // keunikan (Model)
         return null;
-    }
+    }   
 
     private void showError(String text, JComponent source) {
         messageLabel.setText(text);
