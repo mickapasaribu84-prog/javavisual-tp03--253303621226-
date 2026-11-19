@@ -21,6 +21,9 @@ public class Character {
         if (level < 1 || level > 99) {
             throw new IllegalArgumentException("Level harus 1-99");
         }
+        if (type == CharacterType.MAGE && level > 60) {
+           throw new IllegalArgumentException("MAGE maksimal level 60");
+        }
 
         this.name = name;
         this.type = type;
