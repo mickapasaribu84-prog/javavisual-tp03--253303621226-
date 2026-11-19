@@ -48,6 +48,19 @@ public class CharacterManager {
         return new ArrayList<>(characters);
     }
 
+    /** Mengembalikan true jika sudah ada karakter bernama sama (tanpa membedakan huruf besar/kecil). */
+    public boolean isNameTaken(String name) {
+        if (name == null) {
+            return false;
+        }
+        for (Character c : getAllCharacters()) {
+            if (c.getName() != null && c.getName().equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // --- Bagian B: Mini-Challenge ---
     public double getAverageLevel() {
         if (characters.isEmpty()) return 0.0;

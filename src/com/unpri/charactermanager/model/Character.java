@@ -12,9 +12,16 @@ public class Character {
     private boolean isAlive;
 
     public Character(String name, CharacterType type, int level) {
-        if (level < 0) {
-            throw new IllegalArgumentException("Level tidak boleh negatif");
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Nama tidak boleh kosong");
         }
+        if (type == null) {
+            throw new IllegalArgumentException("Role wajib dipilih");
+        }
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException("Level harus 1-99");
+        }
+
         this.name = name;
         this.type = type;
         this.level = level;
