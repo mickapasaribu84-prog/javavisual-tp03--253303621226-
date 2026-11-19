@@ -13,8 +13,11 @@ public class CharacterManager {
     }
 
     // --- Bagian A: Core Methods ---
-    public void addCharacter(Character c) {
+   public void addCharacter(Character c) {
         if (c == null) throw new IllegalArgumentException("Karakter tidak boleh null.");
+        if (characters.size() >= 20) {
+            throw new IllegalArgumentException("Kapasitas karakter penuh (maksimal 20)");
+        }
         for (Character existing : characters) {
             if (existing.equals(c)) {
                 throw new IllegalArgumentException("Karakter dengan nama '" + c.getName() + "' sudah ada!");
