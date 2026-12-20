@@ -84,11 +84,11 @@ Pengujian dilakukan melalui `Main.java`, meliputi:
 
 #### Screenshot output sebelumnya
 
-![Screenshot output sebelumnya](output_TP5.png)
+![Screenshot output sebelumnya](TP5/output_TP5.png)
 
 #### Screenshot output setelah perbaikan
 
-![Screenshot output setelah perbaikan](output_TP5_perbaikan.png)
+![Screenshot output setelah perbaikan](TP5/output_TP5_perbaikan.png)
 
 **Bukti defensive copy:** Setelah daftar hasil `getAllCharacters()` dikosongkan menggunakan `clear()`, jumlah karakter dalam `CharacterManager` tetap 3. Hal ini membuktikan bahwa method mengembalikan salinan daftar, bukan referensi ArrayList asli.
 
