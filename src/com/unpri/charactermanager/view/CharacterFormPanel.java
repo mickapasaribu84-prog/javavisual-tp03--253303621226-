@@ -98,6 +98,7 @@ public class CharacterFormPanel extends JPanel {
             levelSpinner.commitEdit();                         // pastikan teks yang diketik sudah dikomit
         } catch (ParseException ex) {
             showError("Level harus berupa angka", levelSpinner);
+            levelSpinner.requestFocusInWindow();
             return;
         }
 
@@ -125,6 +126,7 @@ public class CharacterFormPanel extends JPanel {
         if (name.length() < 3 || name.length() > 20)
                                             return "Nama harus 3-20 karakter";       // panjang
         if (!name.matches("[A-Za-z ]+"))    return "Nama hanya huruf dan spasi";     // format
+        if (name.contains("  "))            return "Nama tidak boleh mengandung spasi ganda";
         if (manager.isNameTaken(name))      return "Nama sudah dipakai";             // keunikan (Model)
         return null;
     }   

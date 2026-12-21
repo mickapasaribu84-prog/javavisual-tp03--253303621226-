@@ -13,22 +13,31 @@ public class CharacterManager {
     }
 
     // --- Bagian A: Core Methods ---
-   public void addCharacter(Character c) {
-        if (c == null) throw new IllegalArgumentException("Karakter tidak boleh null.");
+    public void addCharacter(Character c) {
+        if (c == null) {
+            throw new IllegalArgumentException("Karakter tidak boleh null.");
+        }
+
         if (characters.size() >= 20) {
-            throw new IllegalArgumentException("Kapasitas karakter penuh (maksimal 20)");
+            throw new IllegalArgumentException(
+                "Kapasitas karakter penuh (maksimal 20)"
+            );
         }
-        for (Character existing : characters) {
-            if (existing.equals(c)) {
-                throw new IllegalArgumentException("Karakter dengan nama '" + c.getName() + "' sudah ada!");
-            }
+
+        if (isNameTaken(c.getName())) {
+            throw new IllegalArgumentException(
+                "Karakter dengan nama '" + c.getName() + "' sudah ada!"
+            );
         }
+
         characters.add(c);
     }
 
     public Character findByName(String name) {
         for (Character c : characters) {
-            if (c.getName().equalsIgnoreCase(name)) return c;
+            if (c.getName().equalsIgnoreCase(name)) {
+                return c;
+            }
         }
         return null;
     }
@@ -46,18 +55,18 @@ public class CharacterManager {
         return characters.size();
     }
 
-    // Defensive copy: mengembalikan salinan list, bukan referensi asli
+    // Defensive copy
     public List<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
 
-    /** Mengembalikan true jika sudah ada karakter bernama sama (tanpa membedakan huruf besar/kecil). */
     public boolean isNameTaken(String name) {
-        if (name == null) {
+        if (name == null || name.trim().isEmpty()) {
             return false;
         }
-        for (Character c : getAllCharacters()) {
-            if (c.getName() != null && c.getName().equalsIgnoreCase(name)) {
+
+        for (Character c : characters) {
+            if (c.getName().equalsIgnoreCase(name.trim())) {
                 return true;
             }
         }
@@ -66,7 +75,10 @@ public class CharacterManager {
 
     // --- Bagian B: Mini-Challenge ---
     public double getAverageLevel() {
-        if (characters.isEmpty()) return 0.0;
+        if (characters.isEmpty()) {
+            return 0.0;
+        }
+
         int total = 0;
         for (Character c : characters) {
             total += c.getLevel();
@@ -76,6 +88,7 @@ public class CharacterManager {
 
     public ArrayList<Character> findByType(CharacterType type) {
         ArrayList<Character> result = new ArrayList<>();
+
         for (Character c : characters) {
             if (c.getType() == type) {
                 result.add(c);
@@ -84,24 +97,30 @@ public class CharacterManager {
         return result;
     }
 
-    // --- Bagian C: Fitur Mandiri (renameCharacter dengan validasi bentrok) ---
-    /**
-     * Mengubah nama karakter dengan validasi agar tidak ada nama yang duplikat/bentrok.
-     * @param oldName Nama karakter lama yang ingin diubah
-     * @param newName Nama karakter baru
-     * @return true jika berhasil, false jika gagal (nama lama tidak ketemu atau nama baru sudah dipakai)
-     */
+    // --- Bagian C: Fitur Mandiri ---
     public boolean renameCharacter(String oldName, String newName) {
         Character target = findByName(oldName);
+
         if (target == null) {
-            System.out.println("Gagal: Karakter '" + oldName + "' tidak ditemukan.");
+            System.out.println(
+                "Gagal: Karakter '" + oldName + "' tidak ditemukan."
+            );
             return false;
         }
-        if (findByName(newName) != null) {
-            System.out.println("Gagal: Nama '" + newName + "' sudah digunakan oleh karakter lain.");
+
+        if (isNameTaken(newName) &&
+            !target.getName().equalsIgnoreCase(newName.trim())) {
+            System.out.println(
+                "Gagal: Nama '" + newName + "' sudah digunakan oleh karakter lain."
+            );
             return false;
         }
-        target.setName(newName);
+
+        if (newName == null || newName.trim().isEmpty()) {
+            return false;
+        }
+
+        target.setName(newName.trim());
         return true;
     }
 }

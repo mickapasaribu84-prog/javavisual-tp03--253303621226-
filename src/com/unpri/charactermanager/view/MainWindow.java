@@ -34,7 +34,7 @@ public class MainWindow extends JFrame {
         add(headerPanel, BorderLayout.NORTH);
 
         // --- WILAYAH WEST: Form Input Dinamis (Sprint #6) ---
-        add(new CharacterFormPanel(characterManager, this::refreshData), BorderLayout.WEST);
+        add(new CharacterFormPanel(characterManager, this::refreshList), BorderLayout.WEST);
 
         // --- WILAYAH CENTER: Daftar Karakter (JScrollPane) ---
         characterListPanel = new JPanel();
@@ -53,7 +53,7 @@ public class MainWindow extends JFrame {
 
         legendPanel.add(Box.createRigidArea(new Dimension(0, 10)));
         for (CharacterType type : CharacterType.values()) {
-            JLabel typeLbl = new JLabel("• " + type.name());
+            JLabel typeLbl = new JLabel("- " + type.name());
             typeLbl.setFont(AppTheme.REGULAR_FONT);
             typeLbl.setBorder(new EmptyBorder(5, 10, 5, 10));
             legendPanel.add(typeLbl);
@@ -75,10 +75,10 @@ public class MainWindow extends JFrame {
         statusPanel.add(versionLabel, BorderLayout.EAST);
         add(statusPanel, BorderLayout.SOUTH);
 
-        refreshData();
+        refreshList();
     }
 
-    public void refreshData() {
+    public void refreshList() {
         characterListPanel.removeAll();
         List<Character> characters = characterManager.getAllCharacters();
 
@@ -92,7 +92,7 @@ public class MainWindow extends JFrame {
                 new EmptyBorder(8, 12, 8, 12)
             ));
 
-            JLabel leftLabel = new JLabel("⚔️ " + c.getName() + "  •  [" + c.getType() + "]");
+            JLabel leftLabel = new JLabel("[+] " + c.getName() + " - [" + c.getType() + "]");
             if (c.getLevel() >= 5) {
                 leftLabel.setFont(new Font("Arial", Font.BOLD, 13));
                 leftLabel.setForeground(new Color(160, 100, 0));
