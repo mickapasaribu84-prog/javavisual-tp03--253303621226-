@@ -25,7 +25,7 @@ public class MainWindow extends JFrame {
     public MainWindow(CharacterManager characterManager) {
         this.characterManager = characterManager;
 
-        setTitle("Character Manager - Sprint #5 (TP12)");
+        setTitle("Character Manager - Sprint #4 (TP10)");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
         getContentPane().setBackground(AppTheme.BACKGROUND_COLOR);
