@@ -1,4 +1,4 @@
-﻿# Character Manager - TP5 (Java Visual SIH-6406)
+# Character Manager - TP5 (Java Visual SIH-6406)
 
 ## Character Manager Sprint #2
 
@@ -53,6 +53,12 @@ Pengujian dilakukan melalui `Main.java`, meliputi:
 - Perhitungan rata-rata level.
 - Pencarian karakter berdasarkan tipe.
 - Eksperimen defensive copy dengan mengosongkan salinan daftar.
+- Eksperimen object reference dengan dua variabel yang menunjuk objek Character yang sama.
+- Eksperimen shallow copy dengan menambahkan karakter ke salinan daftar.
+
+**Bukti object reference:** Variabel asli dan duplikatReferensi menunjuk objek yang sama. Setelah level diubah melalui duplikatReferensi, level yang dibaca melalui asli berubah menjadi 99 dan perbandingan asli == duplikatReferensi menghasilkan true.
+
+**Bukti shallow copy:** Penambahan karakter Hantu ke salinan daftar menghasilkan jumlah 3, sedangkan jumlah karakter dalam manager asli tetap 2.
 - Pengujian daftar kosong.
 - Pengujian fitur `renameCharacter()`.
 

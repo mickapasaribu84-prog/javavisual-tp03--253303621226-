@@ -99,6 +99,29 @@ public class Main {
         System.out.println("Total karakter setelah penghapusan: "
                 + manager.getTotalCharacters());
 
+        // 7A. Uji Object Reference dan Shallow Copy
+        System.out.println("\n--- 7A. Uji Object Reference dan Shallow Copy ---");
+
+        Character asli = manager.findByName("Arjuna");
+        Character duplikatReferensi = asli;
+
+        System.out.println("Level Arjuna sebelum: " + asli.getLevel());
+
+        duplikatReferensi.setLevel(99);
+
+        System.out.println("Level Arjuna sesudah: " + asli.getLevel());
+        System.out.println("asli == duplikatReferensi? "
+                + (asli == duplikatReferensi));
+
+        ArrayList<Character> salinanList =
+                new ArrayList<>(manager.getAllCharacters());
+
+        salinanList.add(new Character("Hantu", CharacterType.MAGE, 1));
+
+        System.out.println("Total di manager asli: "
+                + manager.getTotalCharacters());
+        System.out.println("Total di salinan list: "
+                + salinanList.size());
         // 8. Uji Kondisi Daftar Kosong
         System.out.println("\n--- 8. Uji Kondisi Daftar Kosong ---");
 
@@ -127,3 +150,4 @@ public class Main {
                 + manager.getTotalCharacters());
     }
 }
+
